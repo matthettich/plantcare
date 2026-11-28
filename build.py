@@ -38,6 +38,8 @@ def card(p):
     rot = p["rot"]
     rc = {"Low": "low", "Medium": "med", "High": "high"}.get(rot, "moist")
     rl = f"Rot risk: {E(rot)}" if rot in ("Low", "Medium", "High") else E(rot)
+    _g,_w=[x.split(": ",1)[1] for x in p["water_oz"].split(" · ")]
+    oz = f'<span class="badge oz" data-g="{E(_g)}" data-w="{E(_w)}">💧 {E(_w)}</span>'
     tox = {"high":'<span class="badge tox">🐕⚠️ Toxic to dogs: keep up high</span>',"mild":'<span class="badge tox mild">🐕 Mildly toxic to dogs</span>',"spines":'<span class="badge tox spn">🐕 Spines: keep away from dogs</span>'}.get(p.get("toxic"),"")
     return f'''<article class="card b{b}" tabindex="0" role="button" aria-expanded="false" data-block="{b}" data-dog="{p.get("toxic") or "safe"}" data-window="{p["window"]}" data-cold="{p["cold"]}" data-rot="{ROTV[p["rot"]]}" data-name="{E(p["name"].lower())}" data-light="{' '.join(lights)}" data-search="{E((p["name"]+" "+p["latin"]+" "+p["looks"]+" "+p["care"]).lower())}">
 <div class="photo">{img}</div>
@@ -45,7 +47,7 @@ def card(p):
 <div class="top"><span class="badge blk b{b}">Block {b}</span><span class="mono pot">{E(p["pot"]) if "pot" in p["pot"] else E(p["pot"])+" pot"}</span></div>
 <h3>{E(p["name"])}</h3>
 <p class="latin">{E(p["latin"])}</p>
-<div class="badges">{lt}<span class="badge rot {rc}">{rl}</span>{tox}</div>
+<div class="badges">{lt}<span class="badge rot {rc}">{rl}</span>{oz}{tox}</div>
 <div class="more">
 <h4 class="mono">How much water</h4><p class="temp">{E(p["water_oz"])} (1 fl oz ≈ 30 g). Water until it drains, then empty the saucer.</p><h4 class="mono">When it's thirsty</h4><p class="temp">{E(p["thirsty"])}</p><h4 class="mono">Windowsill &amp; cold</h4><div class="badges"><span class="badge win w-{p["window"]}">{E(WK[p["window"]])}</span><span class="badge cold k-{p["cold"]}">{E(CK[p["cold"]])}</span></div><p class="temp"><b>Temperature:</b> best {E(p["temp_ideal"])} · minimum {E(p["temp_min"])} (with dry soil)</p>
 <h4 class="mono">How to spot it</h4><p>{E(p["looks"])}</p>
@@ -154,7 +156,7 @@ h3{margin:6px 0 0;font-size:1.02rem;line-height:1.2;text-transform:uppercase;let
 .ph .s2{width:40%;height:40%;border-radius:22%;right:8%;top:10%;background:rgba(0,0,0,.15)}
 .ph .s3{width:30%;height:12%;border-radius:99px;right:-5%;bottom:15%}
 .ph b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(1.6rem,8vw,3rem) "JetBrains Mono",monospace;color:var(--cink);letter-spacing:-.04em}
-.install{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.install .mono{color:var(--mut);text-transform:none;letter-spacing:0}.temp{margin:8px 0 0;font-size:.9rem}.empty{padding:30px;text-align:center;color:var(--mut)}
+.install{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.install .mono{color:var(--mut);text-transform:none;letter-spacing:0}.temp{margin:8px 0 0;font-size:.9rem}.badge.oz{background:#fff;border-style:solid}.empty{padding:30px;text-align:center;color:var(--mut)}
 .quick{margin:36px 0 40px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:6px 18px 18px;box-shadow:none}
 .quick h2{margin-top:14px}
 .quick ul{padding-left:20px;margin:0}.quick li{margin:4px 0}.quick li::marker{color:var(--mag)}
@@ -313,6 +315,7 @@ document.querySelectorAll(".blk-card").forEach(function(b){
 document.getElementById("season").textContent=winter?"Right now it's winter (Nov–Feb): use the winter cadence.":"Right now it's growing season (Mar–Oct): use the growing cadence.";
 load();apply();
 })();
+(function(){var m=new Date().getMonth()+1,w=(m>=11||m<=2);document.querySelectorAll(".badge.oz").forEach(function(b){var t=w?b.dataset.w:b.dataset.g;b.textContent="💧 "+t.replace(/ \(.*\)/,"")+(w?" (winter)":"")});})();
 /* install (as in Thunder Plus): offer the browser's install prompt when it can install; nothing shows inside the installed app */
 (function(){
 var evt=null,$=function(i){return document.getElementById(i)};
