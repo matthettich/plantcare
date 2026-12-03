@@ -46,6 +46,25 @@
    "water_oz": "Growing season: 1–2 oz · Winter: 1–2 oz (it likes a little more than the others)"
   },
   {
+   "id": "thanksgiving",
+   "name": "Thanksgiving cactus",
+   "latin": "Schlumbergera truncata",
+   "block": 1,
+   "pot": "~4in",
+   "light": "gooseneck",
+   "alt_light": "skylight",
+   "rot": "Likes moisture",
+   "photo": "thanksgiving.jpg",
+   "looks": "Flat, glossy green segments with pointed, claw-like teeth on the edges, arching out from the pot. No spines. Pink buds form at the stem tips in late fall.",
+   "care": "A jungle cactus like the Mistletoe cactus, so it wants more water than your desert plants: water when the top inch or so of soil is dry. While it has buds and flowers, keep the soil lightly moist and don't move or turn it, or it may drop its buds. Strong light burns it, so keep it on soft light or bright indirect light. After it finishes blooming, let it rest a little drier for about a month. It's safe for dogs, though chewing it can upset a stomach.",
+   "window": "great",
+   "cold": "50",
+   "temp_ideal": "60–75°F",
+   "temp_min": "50°F",
+   "thirsty": "Segments look thin, limp or wrinkled, and buds may drop. Healthy segments are firm and plump.",
+   "water_oz": "Growing season: 2–3 oz · Winter: 2–3 oz (keep slightly moist while blooming)"
+  },
+  {
    "id": "chalksticks",
    "name": "Blue chalksticks",
    "latin": "Curio repens",
